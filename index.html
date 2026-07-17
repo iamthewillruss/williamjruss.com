@@ -4,16 +4,16 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Will Russ — Machine Learning Engineer &amp; Data Scientist</title>
-  <meta name="description" content="Will Russ is a machine learning engineer and data scientist in Richmond, VA. A decade of designed experiments and production ML for Fortune 500 R&D teams; M.S. in Computer Science (Machine Learning) from Georgia Tech.">
+  <meta name="description" content="Will Russ is a machine learning engineer and data scientist in Richmond, VA. A decade of consumer experiments and production ML for Fortune 500 R&D teams; M.S. in Computer Science with a specialization in Machine Learning from Georgia Tech.">
   <link rel="canonical" href="https://williamjruss.com/">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Will Russ — Machine Learning Engineer &amp; Data Scientist">
-  <meta property="og:description" content="I design experiments, analytics, and AI systems that turn promising ideas into practical results.">
+  <meta property="og:description" content="I design experiments and build analytics and ML systems that turn promising ideas into practical results.">
   <meta property="og:url" content="https://williamjruss.com/">
   <meta property="og:image" content="https://williamjruss.com/images/will-headshot.jpg">
   <meta name="theme-color" content="#faf7f2" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#181512" media="(prefers-color-scheme: dark)">
-  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="icon" type="image/x-icon" href="images/favicon/favicon_black.ico" id="favicon">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -39,11 +39,28 @@
       { "@type": "CollegeOrUniversity", "name": "Virginia Commonwealth University" }
     ],
     "sameAs": [
-      "https://github.com/iamthewillruss",
-      "TODO-LINKEDIN-URL",
-      "https://summitline-solutions.com"
+      "https://www.linkedin.com/in/williamjruss/",
+      "https://summitline-solutions.com",
+      "https://github.com/iamthewillruss"
     ]
   }
+  </script>
+  <script>
+    const favicon = document.getElementById('favicon');
+  
+    function updateFavicon() {
+      const isDarkMode = window.matchMedia('(prefers-color-scheme: dark)').matches;
+  
+      if (isDarkMode) {
+        favicon.setAttribute('href', 'images/favicon/favicon_white.ico');
+      } else {
+        favicon.setAttribute('href', 'images/favicon/favicon_black.ico');
+      }
+    }
+  
+    updateFavicon();
+  
+    window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', updateFavicon);
   </script>
 </head>
 <body>
@@ -59,13 +76,13 @@
     </header>
 
     <section class="intro" aria-label="Introduction">
-      <p class="lede">I design experiments, analytics, and AI systems that turn promising ideas into practical results.</p>
-      <p>For ten years I did that for Fortune 500 R&amp;D teams — hundreds of designed consumer experiments, and the production ML and software that put their results in front of decision-makers. I hold an M.S. in Computer Science (Machine Learning) from Georgia Tech.</p>
+      <p class="lede">I design experiments and build analytics and ML systems that turn promising ideas into practical results.</p>
+      <p>For a decade, I worked on consumer research for Fortune 500 R&amp;D teams, analyzing dozens of controlled experiments and building production ML systems and software that helped decision-makers act on the results. I hold an M.S. in Computer Science with a specialization in Machine Learning from Georgia Tech.</p>
       <ul class="link-row" aria-label="Profiles and contact">
-        <li><a href="https://github.com/iamthewillruss">GitHub</a></li>
-        <li><a href="TODO-LINKEDIN-URL">LinkedIn</a></li>
+        <li><a href="https://www.linkedin.com/in/williamjruss/">LinkedIn</a></li>
         <li><a href="https://summitline-solutions.com">Summitline Solutions</a></li>
         <li><a href="mailto:williamjruss@gmail.com">Email</a></li>
+        <li><a href="https://github.com/iamthewillruss">GitHub</a></li>
       </ul>
     </section>
 
@@ -73,41 +90,47 @@
       <h2 id="work-heading"><span class="section-num" aria-hidden="true">01</span>Selected work</h2>
       <ul class="work-list">
         <li>
-          <h3><a href="https://summitline-solutions.com/work">Cortex Life</a></h3>
-          <p>A production household-management ML platform I designed, built, and operate. Its XGBoost behavioral model retrains nightly behind an MLflow champion/challenger gate, predictions ship with SHAP explanations, and an LLM pipeline extracts receipt data with per-field confidence scoring and human-in-the-loop review.</p>
+          <h3><a href="https://summitline-solutions.com/work/cortex-life">Cortex Life</a></h3>
+          <p>A household-management platform I designed, built, and operate. It retrains an XGBoost behavioral model nightly, uses MLflow to evaluate challenger models before promotion, explains predictions with SHAP, and uses an LLM-assisted pipeline that extracts structured receipt data, assigns per-field confidence scores, and routes low-confidence fields for human review.</p>
+        </li>
+        <li>
+          <h3>Consumer experimentation and modeling</h3>
+          <p>I worked on dozens of controlled consumer studies, both in person and online, for companies across industries, including a leading global streaming service and major personal care and food & beverage brands. My work included experimental design and execution, segmentation and preference modeling, drivers-of-liking analysis, and TURF and portfolio optimization that client teams used to select product lineups.</p>
         </li>
         <li>
           <h3>Numerical engine rewrite</h3>
-          <p>I rewrote the legacy Fortran engine at the core of IFPrograms, a commercial analytics product, in modern C++ with comprehensive test coverage. Critical routines now run 1,000×+ faster for every internal analyst and licensed client-side user.</p>
-        </li>
-        <li>
-          <h3>A decade of designed experiments</h3>
-          <p>Hundreds of controlled consumer studies for Fortune 500 R&amp;D teams: segmentation and preference models, drivers-of-liking prediction, and TURF and portfolio optimization that client teams used directly to select product lineups.</p>
+          <p>I rewrote the legacy Fortran engine at the core of IFPrograms, a commercial analytics product, in modern C++ with comprehensive test coverage. One critical routine now runs over 1,000× faster.</p>
         </li>
         <li>
           <h3>Decision-support platforms</h3>
-          <p>Analytics platforms and applications — React, TypeScript, .NET, AWS — that let stakeholders interact with model outputs when making business decisions.</p>
+          <p>I built analytics applications with React, TypeScript, .NET, C++, and AWS that let stakeholders interact with model outputs and apply them to business decisions.</p>
         </li>
         <li>
           <h3>Teaching</h3>
-          <p>25+ short courses on machine learning, experimental design, and consumer research, taught to scientists, marketers, lawyers, and regulators.</p>
+          <p>I contributed to or led more than 20 short courses on machine learning, experimental design, and consumer research for audiences of researchers, marketers, lawyers, and regulators. I also gave talks at two industry conferences.</p>
         </li>
       </ul>
     </section>
 
     <section aria-labelledby="now-heading">
       <h2 id="now-heading"><span class="section-num" aria-hidden="true">02</span>Now</h2>
-      <p>I run <a href="https://summitline-solutions.com">Summitline Solutions</a>, my Richmond-based consulting practice: AI readiness, AI and model evaluation, analytics, and custom software for area businesses. I also build in public where I can — Cortex Life runs the same patterns I recommend to clients, live.</p>
+      <p>I run <a href="https://summitline-solutions.com">Summitline Solutions</a>, a Richmond-based consulting practice helping businesses with AI readiness, evaluation of AI systems and models, analytics, and custom software. I also apply these ideas in my own work: Cortex Life puts many of the engineering practices I recommend into production.</p>
+    </section>
+
+    <section aria-labelledby="get-in-touch-heading">
+      <h2 id="get-in-touch-heading"><span class="section-num" aria-hidden="true">03</span>Work with me</h2>
+      <p>Have a problem involving machine learning, analytics, or custom software? Tell me what you're working on.</p>
+      <br/>
+      <ul class="link-row" aria-label="Contact links">
+        <li><a href="mailto:williamjruss@gmail.com">williamjruss@gmail.com</a></li>
+        <li><a href="https://summitline-solutions.com/contact">Summitline Solutions</a></li>
+        <li><a href="https://www.linkedin.com/in/williamjruss/">LinkedIn</a></li>
+      </ul>
     </section>
   </main>
 
   <footer>
-    <ul class="link-row" aria-label="Contact links">
-      <li><a href="mailto:williamjruss@gmail.com">williamjruss@gmail.com</a></li>
-      <li><a href="https://github.com/iamthewillruss">GitHub</a></li>
-      <li><a href="TODO-LINKEDIN-URL">LinkedIn</a></li>
-    </ul>
-    <p class="copyright">© 2026 Will Russ</p>
+    <p class="copyright">© 2026 William Russ</p>
   </footer>
 
 </body>
